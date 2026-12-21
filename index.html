@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Happy Birthday Cathy 🎄</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      fontFamily: {
+        pixel: ['"Press Start 2P"', 'monospace'],
+        type: ['"Special Elite"', 'Courier New', 'monospace'],
+        hand: ['Caveat', 'cursive'],
+      },
+      animation: {
+        'spin-slow': 'spin 8s linear infinite',
+        bob: 'bob 3s ease-in-out infinite',
+        sway: 'sway 4s ease-in-out infinite',
+        'cloud-drift': 'cloudDrift 90s linear infinite',
+        'float-heart': 'floatHeart 2.2s ease-out forwards',
+      },
+      keyframes: {
+        bob: { '0%,100%': { transform: 'translateY(0)' }, '50%': { transform: 'translateY(-8px)' } },
+        sway: { '0%,100%': { transform: 'rotate(-1.5deg)' }, '50%': { transform: 'rotate(1.5deg)' } },
+        cloudDrift: { '0%': { transform: 'translateX(0)' }, '100%': { transform: 'translateX(-120px)' } },
+        floatHeart: { '0%': { transform: 'translateY(0) scale(0.6)', opacity: '1' }, '100%': { transform: 'translateY(-120px) scale(1.3)', opacity: '0' } },
+      },
+    },
+  },
+};
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Special+Elite&family=Caveat:wght@400;600&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; overflow-x: hidden; background: #4DA8A0; }
+  body { font-family: 'Special Elite', monospace; }
+  .pixel-img { image-rendering: pixelated; }
+  .win-shadow { box-shadow: 0 6px 0 rgba(60,10,20,0.35), 0 18px 40px rgba(40,8,16,0.35); }
+  .win-shadow-sm { box-shadow: 0 4px 0 rgba(60,10,20,0.3), 0 10px 24px rgba(40,8,16,0.3); }
+  @keyframes winOpen {
+    0% { transform: scale(0.72) translateY(26px); opacity: 0; }
+    60% { transform: scale(1.03) translateY(-2px); opacity: 1; }
+    100% { transform: scale(1) translateY(0); opacity: 1; }
+  }
+  @keyframes winClose {
+    0% { transform: scale(1); opacity: 1; }
+    100% { transform: scale(0.7) translateY(30px); opacity: 0; }
+  }
+  .win-open { animation: winOpen 0.32s cubic-bezier(.34,1.4,.64,1) both; }
+  .win-closing { animation: winClose 0.2s ease-in both; }
+  .center-anchor { left: 50%; top: 50%; transform: translate(-50%, -50%); }
+  @keyframes sceneIn { 0% { opacity: 0; transform: scale(1.04); } 100% { opacity: 1; transform: scale(1); } }
+  .scene-in { animation: sceneIn 0.7s ease-out both; }
+  @keyframes flowerBloom {
+    0% { transform: scale(0); opacity: 0; }
+    70% { transform: scale(1.12); opacity: 1; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  .flower-bloom { animation: flowerBloom 0.65s cubic-bezier(.3,1.4,.6,1) both; }
+  @keyframes bannerDrop {
+    0% { transform: translateY(-70px) rotate(var(--tilt, 0deg)); opacity: 0; }
+    60% { transform: translateY(6px) rotate(var(--tilt, 0deg)); opacity: 1; }
+    100% { transform: translateY(0) rotate(var(--tilt, 0deg)); opacity: 1; }
+  }
+  .banner-drop { animation: bannerDrop 0.8s cubic-bezier(.3,1.3,.6,1) both; }
+  @keyframes confettiFall {
+    0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(110vh) rotate(720deg); opacity: 0.7; }
+  }
+  .confetti-piece { animation: confettiFall linear both; position: absolute; top: 0; }
+  .pixel-grass {
+    background-image:
+      repeating-linear-gradient(0deg, transparent 0 12px, rgba(0,0,0,0.05) 12px 24px),
+      repeating-linear-gradient(90deg, transparent 0 12px, rgba(255,255,255,0.07) 12px 24px);
+  }
+  .scanlines {
+    background: repeating-linear-gradient(0deg, rgba(0,0,0,0.035) 0 1px, transparent 1px 4px);
+  }
+  .caret {
+    display: inline-block; width: 0.6em; height: 1.1em; background: #6B1420;
+    vertical-align: text-bottom; animation: blink 0.9s step-end infinite;
+  }
+  @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0; } }
+  .letter-scroll::-webkit-scrollbar { width: 8px; }
+  .letter-scroll::-webkit-scrollbar-track { background: #EFE3C8; }
+  .letter-scroll::-webkit-scrollbar-thumb { background: #B98A96; }
+  @keyframes eqBar { 0%,100% { transform: scaleY(0.35); } 50% { transform: scaleY(1); } }
+  .eq-bar { transform-origin: bottom; animation: eqBar 0.7s ease-in-out infinite; }
+  @keyframes wobble {
+    0%,100% { transform: rotate(-2deg) translateY(0); }
+    50% { transform: rotate(2deg) translateY(-4px); }
+  }
+  .wobble { animation: wobble 3.2s ease-in-out infinite; }
+  @keyframes riseUp { 0% { transform: translateY(30px); opacity: 0; } 100% { transform: translateY(0); opacity: 1; } }
+  .rise-up { animation: riseUp 0.6s ease-out both; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" crossorigin></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" crossorigin></script>
+<script src="https://unpkg.com/@babel/standalone@7.26.0/babel.min.js"></script>
+
+<script type="text/babel">
+const { useState, useEffect, useRef, useMemo } = React;
+
+/* ===================== CONFIG — EDIT HERE ===================== */
+const BIRTHDAY_MESSAGE = `Haii Cathy!!
+
+Happy happy birthday WHAHAHAHAH 🎂🎄
+
+Nakuha ko ung idea na ginawa natin kay Sir Cliff kaya boom — eto na un. I just wanna say happy birthday and Merry Christmas na rin. I hope you enjoy your day kasi nga Pasko and birthday mo at the same time (the ultimate combo, honestly).
+
+I wish you the happiest birthday and more birthdays to come. Enjoy life, laugh a lot, rest when you need to, and may your personal wishes come true — the big ones and the small silly ones too.
+
+Thank you for being you. You're kind, chaotic in the best way, and one of those friends who make ordinary days feel lighter. I'm really glad we're friends.
+
+So here's to you, Carey (but Kups pr cathy tawag ko :P) —
+another year of being awesome starts at midnight.
+
+Happy Birthday + Merry Christmas.
+Enjoy every second of your day. You deserve it.
+
+— your friend`;
+
+const CELEBRANT_NAME = "Cathy";
+const PORTRAIT_WORDS = ["KIND", "FUNNY", "CHAOTIC", "RADIANT"];
+const PORTRAIT_PHRASE = "happy birthday cathy — merry christmas too";
+
+/* Put photos/ and music/ folders NEXT TO this HTML file */
+const PORTRAIT_PHOTO = "photos/photo3.jpeg";
+const PLAYLIST = [
+  { id: 1, title: "Santa Baby", artist: "Laufey", src: "music/santa-baby.mp3", art: "photos/photo1.jpeg" },
+];
+const PHOTOS = [
+  { id: 1, src: "photos/photo1.jpeg", caption: "icon behavior", tilt: -4 },
+  { id: 2, src: "photos/photo2.jpeg", caption: "main character", tilt: 3 },
+  { id: 3, src: "photos/photo3.jpeg", caption: "soft chaos", tilt: 2 },
+  { id: 4, src: "photos/photo4.jpeg", caption: "that look", tilt: -3 },
+  { id: 5, src: "photos/photo5.jpeg", caption: "legend", tilt: 4 },
+  { id: 6, src: "photos/photo6.jpeg", caption: "snack time", tilt: -2 },
+];
+const MAP_PINS = [
+  { id: 1, x: 28, y: 40, label: "memories", photo: "photos/photo1.jpeg" },
+  { id: 2, x: 62, y: 30, label: "good times", photo: "photos/photo3.jpeg" },
+  { id: 3, x: 45, y: 70, label: "us", photo: "photos/photo6.jpeg" },
+];
+/* ===================== END CONFIG ===================== */
+
+function CakeIcon({ lit = true }) {
+  return (
+    <svg viewBox="0 0 40 40" className="w-10 h-10 pixel-img">
+      {lit && (
+        <g style={{ transformOrigin: "20px 8px" }}>
+          <rect x="18" y="2" width="4" height="6" fill="#FBD46D" />
+          <rect x="19" y="0" width="2" height="4" fill="#F1948A" />
+        </g>
+      )}
+      <rect x="19" y="8" width="2" height="8" fill="#8A6238" />
+      <rect x="8" y="16" width="24" height="6" fill="#F7D6DF" />
+      <rect x="6" y="22" width="28" height="12" fill="#E8A9B8" />
+      <rect x="6" y="22" width="28" height="3" fill="#FBF3E2" />
+      <rect x="10" y="26" width="3" height="3" fill="#C94F6D" />
+      <rect x="17" y="29" width="3" height="3" fill="#9B84D1" />
+      <rect x="24" y="26" width="3" height="3" fill="#7BD1C9" />
+      <rect x="4" y="34" width="32" height="4" fill="#D4A574" />
+    </svg>
+  );
+}
+
+function StarIcon({ className }) {
+  return (
+    <svg viewBox="0 0 20 20" className={className}>
+      <path d="M10 1 L12 7 L18 7 L13 11 L15 17 L10 13 L5 17 L7 11 L2 7 L8 7 Z" fill="#FBD46D" stroke="#C9922E" strokeWidth="1" />
+    </svg>
+  );
+}
+
+function HeartIcon({ className }) {
+  return (
+    <svg viewBox="0 0 20 20" className={className}>
+      <path d="M10 17 C4 12 2 8 4 5 C6 3 9 3 10 6 C11 3 14 3 16 5 C18 8 16 12 10 17Z" fill="#E85D75" stroke="#B03048" strokeWidth="1" />
+    </svg>
+  );
+}
+
+function MiniDialog({ title, children, onClose }) {
+  return (
+    <div className="relative bg-[#FBF6E9] rounded-md overflow-hidden win-shadow-sm" style={{ border: "3px solid #6B1420" }}>
+      <div className="flex items-center px-2 py-1" style={{ background: "#8A2436", borderBottom: "2px solid #3A0A12" }}>
+        <span className="font-pixel text-[8px] text-[#F7D6DF]">{title}</span>
+        {onClose && (
+          <button onClick={onClose} className="ml-auto w-4 h-4 flex items-center justify-center bg-[#E85D5D] border border-[#3A0A12] text-white text-[8px]">✕</button>
+        )}
+      </div>
+      <div className="p-4 text-center">{children}</div>
+    </div>
+  );
+}
+
+function RetroWindow({ title, icon, onClose, onMinimize, children, className, style, z, closing, small }) {
+  return (
+    <>
+      <div className="absolute inset-0" style={{ zIndex: (z ?? 50) - 1 }} onClick={onClose} />
+      <div className={`absolute ${className || "center-anchor"}`} style={{ ...style, zIndex: z ?? 50 }}>
+        <div
+          className={`${closing ? "win-closing" : "win-open"} relative flex flex-col rounded-lg overflow-hidden win-shadow`}
+          onClick={(e) => e.stopPropagation()}
+          style={{ border: "4px solid #6B1420", background: "#FBF6E9", width: small ? 290 : "min(92vw, 720px)", maxHeight: "82vh" }}
+        >
+          <div className="flex items-center gap-2 px-3 py-2 flex-shrink-0" style={{ background: "linear-gradient(180deg,#8A2436 0%,#6B1420 100%)", borderBottom: "3px solid #3A0A12" }}>
+            <span className="text-[#F7D6DF]">{icon}</span>
+            <span className="font-pixel text-[9px] sm:text-[10px] text-[#F7D6DF] truncate">{title}</span>
+            <div className="ml-auto flex items-center gap-1.5">
+              {onMinimize && (
+                <button onClick={onMinimize} className="w-5 h-5 flex items-center justify-center bg-[#F7D6DF] hover:bg-white border-2 border-[#3A0A12]">
+                  <span className="block w-2 h-[2px] bg-[#6B1420]" />
+                </button>
+              )}
+              <button onClick={onClose} className="w-5 h-5 flex items-center justify-center bg-[#E85D5D] hover:bg-[#ff7070] border-2 border-[#3A0A12] text-white text-[10px] font-bold">✕</button>
+            </div>
+          </div>
+          <div className="flex-1 overflow-auto letter-scroll">{children}</div>
+        </div>
+      </div>
+    </>
+  );
+}
+
+function Envelope({ onOpen }) {
+  return (
+    <button onClick={onOpen} className="group relative w-[260px] h-[180px] sm:w-[320px] sm:h-[220px] cursor-pointer focus:outline-none" aria-label="Open the envelope">
+      <svg viewBox="0 0 320 220" className="w-full h-full drop-shadow-[0_12px_24px_rgba(60,10,20,0.25)] transition-transform duration-300 group-hover:scale-105">
+        <rect x="10" y="30" width="300" height="180" rx="4" fill="#FBF3E2" stroke="#6B1420" strokeWidth="4" />
+        <path d="M10 34L160 130L310 34" fill="none" stroke="#C89A9E" strokeWidth="2" />
+        <path d="M10 32 L160 122 L310 32 L310 10 Q310 4 304 4 L16 4 Q10 4 10 10 Z" fill="#EFE0C2" stroke="#6B1420" strokeWidth="4" />
+        <circle cx="160" cy="90" r="14" fill="#C24B7C" stroke="#6B1420" strokeWidth="2" />
+        <path d="M156 87 Q160 82 164 87 Q167 90 160 95 Q153 90 156 87Z" fill="#F5CDD8" />
+      </svg>
+      <p className="mt-4 text-center font-hand text-2xl text-[#6B1420] opacity-80 group-hover:opacity-100">Tap to open</p>
+    </button>
+  );
+}
+
+function Cloud({ className, style, pink }) {
+  return (
+    <svg viewBox="0 0 140 60" className={`pixel-img ${className || ""}`} style={style}>
+      <g fill={pink ? "#F7D6DF" : "#FFFFFF"} stroke="#D8EEF2" strokeWidth="2">
+        <rect x="20" y="20" width="100" height="26" />
+        <rect x="10" y="30" width="120" height="16" />
+        <rect x="30" y="8" width="30" height="16" />
+        <rect x="70" y="4" width="40" height="20" />
+      </g>
+    </svg>
+  );
+}
+
+function Tree({ variant, className }) {
+  const combos = {
+    green: ["#4E8B4A", "#67A860", "#3E6E3C"],
+    purple: ["#9B7EDE", "#B7A0E8", "#7A5FBF"],
+    pink: ["#E88BA8", "#F2AFC4", "#D06B8E"],
+    teal: ["#4FAFA8", "#7BD1C9", "#3A8B85"],
+  }[variant];
+  return (
+    <svg viewBox="0 0 60 110" className={`pixel-img ${className || ""}`}>
+      <rect x="26" y="70" width="8" height="34" fill="#6B4A2E" />
+      <g fill={combos[0]}><rect x="8" y="20" width="44" height="52" /><rect x="14" y="6" width="32" height="18" /><rect x="0" y="40" width="60" height="24" /></g>
+      <g fill={combos[1]}><rect x="16" y="26" width="8" height="40" /><rect x="30" y="12" width="8" height="54" /></g>
+    </svg>
+  );
+}
+
+function Mountain({ className, color, snow }) {
+  return (
+    <svg viewBox="0 0 200 120" className={`pixel-img ${className || ""}`} preserveAspectRatio="none">
+      <path d="M0 120 L50 30 L90 70 L130 10 L200 120 Z" fill={color} />
+      {snow && <path d="M124 20 L130 10 L138 24 L132 30 L126 24Z" fill="#fff" opacity="0.8" />}
+    </svg>
+  );
+}
+
+function FlowerCollage() {
+  return (
+    <div className="w-full h-full" style={{ background: "radial-gradient(circle, #FDF2F4 0%, #F5CDD8 100%)" }}>
+      <div className="absolute inset-0 flex flex-wrap items-center justify-center gap-4 p-8 opacity-90">
+        {Array.from({ length: 40 }).map((_, i) => (
+          <span key={i} className="flower-bloom text-3xl sm:text-5xl" style={{ animationDelay: `${(i % 12) * 0.04}s` }}>
+            {["🌸", "🌺", "🌼", "🌷", "💮"][i % 5]}
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function RecordObject({ onClick, spinning }) {
+  return (
+    <button onClick={onClick} className="group relative w-[70px] h-[70px] md:w-[110px] md:h-[110px] hover:scale-110 transition-transform">
+      <svg viewBox="0 0 120 120" className={`pixel-img w-full h-full drop-shadow-[0_6px_0_rgba(0,0,0,0.35)] ${spinning ? "animate-spin-slow" : ""}`}>
+        <circle cx="60" cy="60" r="56" fill="#181414" />
+        <circle cx="60" cy="60" r="48" fill="none" stroke="#2E2626" strokeWidth="2" />
+        <circle cx="60" cy="60" r="28" fill="none" stroke="#2E2626" strokeWidth="2" />
+        <circle cx="60" cy="60" r="20" fill="#C93A3A" />
+        <circle cx="60" cy="60" r="5" fill="#FBF3E2" />
+      </svg>
+      <span className="absolute -bottom-5 left-0 right-0 text-center font-pixel text-[7px] text-[#6B1420] opacity-0 group-hover:opacity-100">music</span>
+    </button>
+  );
+}
+
+function CameraObject({ onClick }) {
+  return (
+    <button onClick={onClick} className="group relative w-[80px] h-[58px] md:w-[120px] md:h-[86px] hover:scale-110 transition-transform">
+      <svg viewBox="0 0 140 100" className="pixel-img w-full h-full drop-shadow-[0_6px_0_rgba(0,0,0,0.35)]">
+        <rect x="10" y="24" width="120" height="64" rx="4" fill="#B8B8BC" stroke="#2A2A2E" strokeWidth="3" />
+        <rect x="24" y="14" width="30" height="12" fill="#8E8E94" stroke="#2A2A2E" strokeWidth="2" />
+        <circle cx="70" cy="56" r="24" fill="#2A2A2E" />
+        <circle cx="70" cy="56" r="17" fill="#4A4A52" />
+        <circle cx="70" cy="56" r="9" fill="#7BD1C9" />
+      </svg>
+      <span className="absolute -bottom-5 left-0 right-0 text-center font-pixel text-[7px] text-[#6B1420] opacity-0 group-hover:opacity-100">photos</span>
+    </button>
+  );
+}
+
+function LetterObject({ onClick }) {
+  return (
+    <button onClick={onClick} className="group relative w-[76px] h-[56px] md:w-[110px] md:h-[82px] hover:scale-110 transition-transform">
+      <svg viewBox="0 0 130 96" className="pixel-img w-full h-full drop-shadow-[0_6px_0_rgba(0,0,0,0.35)]">
+        <rect x="8" y="18" width="114" height="66" rx="3" fill="#F7D6DF" stroke="#2A2A2E" strokeWidth="3" />
+        <path d="M8 22 L65 60 L122 22" fill="none" stroke="#2A2A2E" strokeWidth="2" />
+        <rect x="40" y="6" width="50" height="34" rx="2" fill="#FBF3E2" stroke="#2A2A2E" strokeWidth="2" transform="rotate(-8 65 23)" />
+      </svg>
+      <span className="absolute -bottom-5 left-0 right-0 text-center font-pixel text-[7px] text-[#6B1420] opacity-0 group-hover:opacity-100">letter</span>
+    </button>
+  );
+}
+
+function MysteryObject({ onClick }) {
+  return (
+    <button onClick={onClick} className="group relative w-[56px] h-[56px] md:w-[90px] md:h-[90px] hover:scale-110 transition-transform">
+      <svg viewBox="0 0 100 100" className="pixel-img w-full h-full drop-shadow-[0_6px_0_rgba(0,0,0,0.35)]">
+        <rect x="6" y="6" width="88" height="88" fill="#4A7FC1" stroke="#1A2A4A" strokeWidth="4" />
+        <rect x="12" y="12" width="76" height="76" fill="#5B8FD1" />
+        <text x="50" y="66" textAnchor="middle" fill="#FBF3E2" fontSize="48" fontFamily="monospace" fontWeight="bold">?</text>
+      </svg>
+      <span className="absolute -bottom-5 left-0 right-0 text-center font-pixel text-[7px] text-[#6B1420] opacity-0 group-hover:opacity-100">surprise</span>
+    </button>
+  );
+}
+
+function VinylObjectSmall({ spinning }) {
+  return (
+    <svg viewBox="0 0 60 60" className={`pixel-img w-8 h-8 ${spinning ? "animate-spin-slow" : ""}`}>
+      <circle cx="30" cy="30" r="28" fill="#181414" />
+      <circle cx="30" cy="30" r="12" fill="#C93A3A" />
+      <circle cx="30" cy="30" r="3" fill="#FBF3E2" />
+    </svg>
+  );
+}
+
+function LetterWindowBody() {
+  const [shown, setShown] = useState(0);
+  const [done, setDone] = useState(false);
+  useEffect(() => {
+    const id = setInterval(() => {
+      setShown((s) => {
+        if (s >= BIRTHDAY_MESSAGE.length) {
+          clearInterval(id);
+          setDone(true);
+          return s;
+        }
+        return s + 1;
+      });
+    }, 28);
+    return () => clearInterval(id);
+  }, []);
+  const skip = () => { setShown(BIRTHDAY_MESSAGE.length); setDone(true); };
+  return (
+    <div className="relative p-6 sm:p-10 min-h-[280px]">
+      <pre className="whitespace-pre-wrap font-type text-sm sm:text-base text-[#3A0A12] leading-[1.9] min-h-[180px]">
+        {BIRTHDAY_MESSAGE.slice(0, shown)}
+        {!done && <span className="caret ml-0.5" />}
+      </pre>
+      {!done && (
+        <button onClick={skip} className="mt-4 px-4 py-2 bg-[#6B1420] text-[#F7D6DF] font-pixel text-[8px] rounded border-2 border-[#3A0A12]">SKIP</button>
+      )}
+      {done && <div className="mt-6 text-right font-hand text-2xl text-[#C94F6D] rise-up">— with love</div>}
+    </div>
+  );
+}
+
+function ScrapbookWindowBody() {
+  const [selected, setSelected] = useState(null);
+  const big = selected !== null ? PHOTOS[selected] : null;
+  const positions = [
+    { top: "4%", left: "4%", w: "26%" },
+    { top: "14%", left: "34%", w: "30%" },
+    { top: "2%", left: "68%", w: "24%" },
+    { top: "50%", left: "8%", w: "28%" },
+    { top: "56%", left: "40%", w: "26%" },
+    { top: "48%", left: "70%", w: "26%" },
+  ];
+  return (
+    <div className="relative w-full min-h-[380px] bg-[#FBF3E2] overflow-hidden p-2">
+      <h2 className="absolute top-3 right-4 font-pixel text-sm text-[#6B1420] text-right z-10">OUR<br />MEMORIES</h2>
+      <span className="absolute top-1 left-4 font-hand text-2xl text-[#C94F6D] -rotate-6 z-10">keep these forever</span>
+      <div className="relative w-full h-[360px]">
+        {PHOTOS.map((p, i) => (
+          <button
+            key={p.id}
+            onClick={() => setSelected(i)}
+            className="absolute bg-white p-2 pb-6 shadow-lg hover:z-20 hover:scale-105 transition-all border border-[#E0D0B0]"
+            style={{ top: positions[i].top, left: positions[i].left, width: positions[i].w, transform: `rotate(${p.tilt}deg)` }}
+          >
+            <img src={p.src} alt={p.caption} className="w-full aspect-[4/3] object-cover" />
+            <span className="absolute bottom-1 left-0 right-0 text-center font-hand text-sm text-[#6B1420]">{p.caption}</span>
+          </button>
+        ))}
+      </div>
+      {big && (
+        <div className="absolute inset-0 z-30 bg-[#2A0A10]/70 flex items-center justify-center p-4" onClick={() => setSelected(null)}>
+          <div className="relative bg-white p-3 pb-8 shadow-2xl max-w-[90%] win-open" onClick={(e) => e.stopPropagation()}>
+            <img src={big.src} alt={big.caption} className="max-h-[60vh] w-auto object-contain" />
+            <span className="absolute bottom-2 left-0 right-0 text-center font-hand text-xl text-[#6B1420]">{big.caption}</span>
+            <button onClick={() => setSelected(null)} className="absolute -top-2 -right-2 w-7 h-7 bg-[#E85D5D] text-white rounded-full border-2 border-[#2A0A10]">✕</button>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function PortraitWindowBody() {
+  return (
+    <div className="relative bg-[#FBF3E2] p-6 sm:p-10 min-h-[380px] flex flex-col items-center justify-center gap-6 overflow-hidden">
+      <StarIcon className="absolute top-4 left-6 w-6 h-6 animate-bob" />
+      <HeartIcon className="absolute bottom-8 right-8 w-6 h-6 animate-bob" />
+      <CakeIcon lit />
+      <div className="relative">
+        {PORTRAIT_WORDS.map((w, i) => {
+          const angle = (i / PORTRAIT_WORDS.length) * Math.PI * 2;
+          const x = Math.cos(angle) * 100;
+          const y = Math.sin(angle) * 100;
+          return (
+            <span key={w} className="absolute font-pixel text-[9px] text-[#6B1420] whitespace-nowrap"
+              style={{ left: `calc(50% + ${x}px)`, top: `calc(50% + ${y}px)`, transform: "translate(-50%,-50%)" }}>
+              {w}
+            </span>
+          );
+        })}
+        <img src={PORTRAIT_PHOTO} alt={CELEBRANT_NAME} className="relative w-40 h-40 sm:w-48 sm:h-48 rounded-full object-cover border-4 border-[#6B1420] shadow-xl z-10 animate-bob" />
+      </div>
+      <p className="font-hand text-2xl sm:text-3xl text-[#C94F6D] text-center -rotate-2">{PORTRAIT_PHRASE}</p>
+    </div>
+  );
+}
+
+function MusicWindowBody({ isPlaying, toggle }) {
+  const track = PLAYLIST[0];
+  return (
+    <div className="p-6 flex flex-col items-center gap-4">
+      <div className={`w-40 h-40 ${isPlaying ? "animate-spin-slow" : "wobble"}`}>
+        <svg viewBox="0 0 200 200" className="pixel-img w-full h-full">
+          <circle cx="100" cy="100" r="96" fill="#181414" />
+          <circle cx="100" cy="100" r="70" fill="none" stroke="#2E2626" strokeWidth="2" />
+          <circle cx="100" cy="100" r="38" fill="#C93A3A" />
+          <circle cx="100" cy="100" r="8" fill="#FBF3E2" />
+          <text x="100" y="78" textAnchor="middle" fill="#FBD46D" fontSize="12" fontFamily="monospace">BD</text>
+        </svg>
+      </div>
+      <p className="font-pixel text-[10px] text-[#6B1420]">{track.title}</p>
+      <p className="font-type text-sm text-[#8A6238]">{track.artist}</p>
+      <button onClick={toggle} className="px-6 py-2 bg-[#6B1420] text-[#F7D6DF] font-pixel text-[9px] rounded border-2 border-[#3A0A12]">
+        {isPlaying ? "PAUSE" : "PLAY"}
+      </button>
+    </div>
+  );
+}
+
+function App() {
+  const [scene, setScene] = useState("envelope");
+  const [noDialogOpen, setNoDialogOpen] = useState(false);
+  const [candleLit, setCandleLit] = useState(false);
+  const [win, setWin] = useState(null);
+  const [closing, setClosing] = useState(null);
+  const [confetti, setConfetti] = useState(false);
+  const [nowPlaying, setNowPlaying] = useState(false);
+  const [musicStarted, setMusicStarted] = useState(false);
+  const [orientDone, setOrientDone] = useState(false);
+  const [isPortraitMobile, setIsPortraitMobile] = useState(false);
+  const audioRef = useRef(null);
+  const heartId = useRef(0);
+  const [hearts, setHearts] = useState([]);
+
+  useEffect(() => {
+    const check = () => {
+      const mobile = window.matchMedia("(pointer: coarse)").matches || window.innerWidth < 900;
+      setIsPortraitMobile(mobile && window.innerHeight > window.innerWidth);
+    };
+    check();
+    window.addEventListener("resize", check);
+    window.addEventListener("orientationchange", check);
+    return () => {
+      window.removeEventListener("resize", check);
+      window.removeEventListener("orientationchange", check);
+    };
+  }, []);
+
+  const startMusic = () => {
+    if (musicStarted) return;
+    setMusicStarted(true);
+    const a = audioRef.current;
+    if (!a) return;
+    a.src = PLAYLIST[0].src;
+    a.volume = 0.7;
+    a.loop = true;
+    a.play().then(() => setNowPlaying(true)).catch(() => {});
+  };
+
+  const finishOrient = () => {
+    setOrientDone(true);
+    startMusic();
+  };
+
+  useEffect(() => {
+    if (!isPortraitMobile) {
+      setOrientDone(true);
+      // desktop: start music on first user interaction later is safer; still try
+    }
+  }, [isPortraitMobile]);
+
+  const togglePlay = () => {
+    const a = audioRef.current;
+    if (!a) return;
+    if (nowPlaying) {
+      a.pause();
+      setNowPlaying(false);
+    } else {
+      if (!a.src) {
+        a.src = PLAYLIST[0].src;
+        a.loop = true;
+        a.volume = 0.7;
+      }
+      a.play().then(() => setNowPlaying(true)).catch(() => {});
+    }
+  };
+
+  const openWin = (id) => {
+    if (closing) return;
+    setWin(id);
+  };
+  const closeWin = () => {
+    if (!win) return;
+    setClosing(win);
+    setTimeout(() => { setWin(null); setClosing(null); }, 200);
+  };
+
+  const spawnHeart = (e) => {
+    const id = heartId.current++;
+    setHearts((h) => [...h, { id, x: e.clientX, y: e.clientY }]);
+    setTimeout(() => setHearts((h) => h.filter((x) => x.id !== id)), 2200);
+  };
+
+  useEffect(() => {
+    if (scene === "flowers") {
+      const t = setTimeout(() => setScene("dialog"), 1800);
+      return () => clearTimeout(t);
+    }
+  }, [scene]);
+
+  // Orientation gate
+  if (isPortraitMobile && !orientDone) {
+    return (
+      <div className="fixed inset-0 z-[500] flex flex-col items-center justify-center gap-5 px-6 text-center" style={{ background: "linear-gradient(180deg,#7FE0DB 0%,#5FB8B2 100%)" }}>
+        <div className="win-open">
+          <div className="rounded-lg overflow-hidden win-shadow" style={{ border: "4px solid #6B1420", background: "#FBF6E9" }}>
+            <div className="px-3 py-2" style={{ background: "linear-gradient(180deg,#8A2436 0%,#6B1420 100%)", borderBottom: "3px solid #3A0A12" }}>
+              <span className="font-pixel text-[9px] text-[#F7D6DF]">rotate_device.exe</span>
+            </div>
+            <div className="p-6 flex flex-col items-center gap-4">
+              <p className="font-pixel text-[9px] text-[#3A0A12] leading-relaxed">TURN YOUR PHONE<br />SIDEWAYS</p>
+              <p className="font-type text-xs text-[#6B1420]">this little world is wider than it is tall</p>
+              <p className="font-hand text-base text-[#C94F6D]">(music starts when you choose)</p>
+              <button onClick={finishOrient} className="px-5 py-2 bg-[#4E8B4A] hover:bg-[#67A860] text-white font-pixel text-[8px] border-2 border-[#2A4A2A] rounded">
+                CONTINUE
+              </button>
+              <button onClick={finishOrient} className="font-hand text-lg text-[#C94F6D] underline">
+                stay portrait (squishy mode)
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="relative min-h-screen overflow-x-hidden" onMouseDown={spawnHeart} onTouchStart={startMusic}>
+      <audio ref={audioRef} />
+      {hearts.map((h, i) => (
+        <span key={h.id} className="fixed pointer-events-none z-[300] animate-float-heart" style={{ left: h.x - 12 + (i % 3) * 8, top: h.y - 12 }}>
+          <HeartIcon className="w-5 h-5" />
+        </span>
+      ))}
+
+      {scene === "envelope" && (
+        <div className="flex items-center justify-center min-h-screen relative" style={{ background: "#E8D8BC" }}>
+          <div className="scanlines absolute inset-0 pointer-events-none" />
+          <Envelope onOpen={() => { startMusic(); setScene("flowers"); }} />
+        </div>
+      )}
+
+      {scene === "flowers" && (
+        <div className="fixed inset-0 z-[100] flower-bloom">
+          <FlowerCollage />
+        </div>
+      )}
+
+      {scene === "dialog" && (
+        <div className="flex items-center justify-center p-4 relative min-h-screen" style={{ background: "#F5CDD8" }}>
+          <div className="scanlines absolute inset-0 pointer-events-none" />
+          <FlowerCollage />
+          <div className="absolute inset-0 backdrop-blur-[2px] bg-[#F5CDD8]/40" />
+          <div className="relative z-10 flex flex-col items-center gap-4">
+            <div className="win-open">
+              <MiniDialog title="birthday_check.exe">
+                <div className="flex flex-col items-center gap-3">
+                  <CakeIcon lit={candleLit} />
+                  <p className="font-pixel text-[9px] sm:text-[10px] text-[#3A0A12] leading-relaxed max-w-[220px]">
+                    IS TODAY YOUR<br />BIRTHDAY?<br />
+                    <span className="text-[8px] opacity-80">(Dec 25 🎄)</span>
+                  </p>
+                  <div className="flex gap-3 mt-1">
+                    <button
+                      onClick={() => {
+                        setCandleLit(true);
+                        setTimeout(() => {
+                          setScene("main");
+                          setConfetti(true);
+                          setTimeout(() => setConfetti(false), 3500);
+                        }, 900);
+                      }}
+                      className="px-6 py-2 bg-[#4E8B4A] hover:bg-[#67A860] text-white font-pixel text-[9px] border-2 border-[#2A4A2A] rounded"
+                    >YES</button>
+                    <button onClick={() => setNoDialogOpen(true)} className="px-6 py-2 bg-[#C93A3A] hover:bg-[#E85D5D] text-white font-pixel text-[9px] border-2 border-[#6A1A1A] rounded">NO</button>
+                  </div>
+                </div>
+              </MiniDialog>
+            </div>
+            {noDialogOpen && (
+              <div className="win-open" style={{ marginLeft: 40 }}>
+                <MiniDialog title="confirm.exe" onClose={() => setNoDialogOpen(false)}>
+                  <p className="font-pixel text-[8px] text-[#3A0A12]">WRONG ANSWER.</p>
+                  <p className="font-type text-xs text-[#6B1420] mt-2">it IS your birthday — and Christmas!! nice try Cathy</p>
+                  <button onClick={() => setNoDialogOpen(false)} className="mt-3 px-5 py-1.5 bg-[#C93A3A] text-white font-pixel text-[8px] border-2 border-[#6A1A1A] rounded">OK</button>
+                </MiniDialog>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+
+      {scene === "main" && (
+        <div className="scene-in min-h-screen" style={{ background: "#7FE0DB" }}>
+          <div className="relative flex flex-col border-8 border-[#5FB8B2] min-h-screen" style={{ boxShadow: "inset 0 0 0 4px rgba(255,255,255,0.25)" }}>
+            <div className="scanlines absolute inset-0 pointer-events-none z-[5]" />
+            <div className="relative flex-1 min-h-[420px] overflow-hidden pixel-grass" style={{ background: "linear-gradient(180deg,#AEE8F5 0%,#C8F0F0 55%,#7ED97E 100%)" }}>
+              <Cloud className="absolute top-8 left-[8%] w-32 sm:w-44 animate-cloud-drift" />
+              <Cloud className="absolute top-20 right-[12%] w-24 sm:w-36 animate-cloud-drift" style={{ animationDelay: "8s" }} pink />
+              <Mountain className="absolute bottom-[28%] left-0 w-1/2 h-48" color="#8B7EAE" snow />
+              <Mountain className="absolute bottom-[28%] right-0 w-1/2 h-40" color="#A798C7" />
+              <Tree variant="green" className="absolute bottom-[10%] left-[3%] w-12 sm:w-16" />
+              <Tree variant="pink" className="absolute bottom-[12%] right-[8%] w-12 sm:w-16" />
+              <Tree variant="purple" className="absolute bottom-[8%] left-[12%] w-10 sm:w-14" />
+
+              <div className="absolute top-4 sm:top-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 z-10 scale-[0.75] sm:scale-100 origin-top">
+                {["HAPPY", "BIRTHDAY", `${CELEBRANT_NAME}!`].map((word, i) => {
+                  const colors = ["bg-[#FBD46D] border-[#C9922E] text-[#6B1420]", "bg-[#B7A0E8] border-[#7A5FBF] text-[#2A0A40]", "bg-[#F0A5BE] border-[#C94F6D] text-[#5A0A20]"];
+                  const tilts = ["-3deg", "2deg", "-2deg"];
+                  return (
+                    <div key={word} className={`banner-drop px-4 sm:px-6 py-2 sm:py-3 border-4 rounded shadow-[0_4px_0_rgba(0,0,0,0.25)] ${colors[i]}`}
+                      style={{ ["--tilt"]: tilts[i], transform: `rotate(${tilts[i]})`, animationDelay: `${i * 0.2}s` }}>
+                      <span className="font-pixel text-sm sm:text-2xl tracking-wider">{word}</span>
+                    </div>
+                  );
+                })}
+                <p className="font-hand text-lg sm:text-xl text-[#6B1420] mt-1 -rotate-2">+ Merry Christmas 🎄</p>
+              </div>
+
+              <div className="absolute bottom-[16%] left-0 right-0 flex items-end justify-center gap-4 sm:gap-12 px-3 z-10">
+                <div className="animate-bob"><RecordObject onClick={() => openWin("music")} spinning={nowPlaying} /></div>
+                <div className="animate-bob" style={{ animationDelay: "0.4s" }}><CameraObject onClick={() => openWin("scrapbook")} /></div>
+                <div className="animate-bob" style={{ animationDelay: "0.8s" }}><LetterObject onClick={() => openWin("letter")} /></div>
+                <div className="animate-bob" style={{ animationDelay: "1.2s" }}><MysteryObject onClick={() => openWin("portrait")} /></div>
+              </div>
+            </div>
+
+            {/* top player */}
+            <div className="fixed top-3 left-1/2 -translate-x-1/2 z-[200] flex items-center gap-2 px-3 py-1.5 rounded-full shadow-lg"
+              style={{ background: "rgba(30,20,24,0.82)", border: "2px solid #6B1420" }}>
+              <span className="font-type text-xs text-[#FBF3E2] truncate max-w-[140px]">{PLAYLIST[0].title} — {PLAYLIST[0].artist}</span>
+              <button onClick={togglePlay} className="w-7 h-7 rounded-full bg-[#F7D6DF] text-[#6B1420] flex items-center justify-center text-xs font-bold">
+                {nowPlaying ? "❚❚" : "▶"}
+              </button>
+            </div>
+
+            {/* bottom */}
+            <div className="fixed bottom-4 left-4 z-[200]">
+              <button onClick={() => setConfetti((c) => !c)} className="w-10 h-10 rounded-full bg-[#FBF3E2] border-2 border-[#6B1420] flex items-center justify-center shadow-md">
+                <HeartIcon className="w-5 h-5" />
+              </button>
+            </div>
+            <div className="fixed bottom-4 right-4 z-[200]">
+              <button onClick={() => openWin("help")} className="px-4 py-2 rounded-full bg-[#2E5E3F] border-2 border-[#1A3A26] shadow-md font-pixel text-[9px] text-[#E8F5E0]">HELP</button>
+            </div>
+
+            {win === "music" && (
+              <RetroWindow title="music_player.exe" z={120} closing={closing === "music"} onClose={closeWin} icon={<VinylObjectSmall spinning={nowPlaying} />}>
+                <MusicWindowBody isPlaying={nowPlaying} toggle={togglePlay} />
+              </RetroWindow>
+            )}
+            {win === "scrapbook" && (
+              <RetroWindow title="photo_scrapbook.exe" z={120} closing={closing === "scrapbook"} onClose={closeWin} icon={<StarIcon className="w-4 h-4" />}>
+                <ScrapbookWindowBody />
+              </RetroWindow>
+            )}
+            {win === "letter" && (
+              <RetroWindow title="birthday_letter.txt" z={120} closing={closing === "letter"} onClose={closeWin} icon={<HeartIcon className="w-4 h-4" />}>
+                <LetterWindowBody />
+              </RetroWindow>
+            )}
+            {win === "portrait" && (
+              <RetroWindow title="birthday_surprise.bmp" z={120} closing={closing === "portrait"} onClose={closeWin} icon={<CakeIcon lit />}>
+                <PortraitWindowBody />
+              </RetroWindow>
+            )}
+            {win === "help" && (
+              <RetroWindow title="help.txt" z={120} closing={closing === "help"} onClose={closeWin} icon={<StarIcon className="w-4 h-4" />} small className="bottom-20 right-6">
+                <div className="p-4 font-type text-xs text-[#3A0A12] space-y-2">
+                  <p>♪ vinyl = music</p>
+                  <p>📷 camera = photos</p>
+                  <p>✉ envelope = letter</p>
+                  <p>? box = surprise</p>
+                  <p className="pt-2 text-[#C94F6D]">Happy Birthday Cathy 🎄</p>
+                </div>
+              </RetroWindow>
+            )}
+
+            {confetti && Array.from({ length: 50 }).map((_, i) => (
+              <span key={i} className="confetti-piece" style={{
+                left: `${(i * 17) % 100}%`, width: 8, height: 12,
+                background: ["#FBD46D", "#F0A5BE", "#B7A0E8", "#7BD1C9", "#E8607C"][i % 5],
+                animationDuration: `${2 + (i % 3) * 0.5}s`,
+                animationDelay: `${(i % 10) * 0.1}s`,
+                zIndex: 250,
+              }} />
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html>
